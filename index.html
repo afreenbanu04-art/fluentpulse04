@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FluentPulse - Your Voice Is Your Progress</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#F2F2F2!important;color:#1A1A1A!important}
+.app{max-width:100%!important;padding:0 24px 60px!important}
+.topbar{background:#fff!important;border-bottom:1px solid #E5E5E5!important;margin:0 -24px!important;height:64px!important;padding:0 24px!important;box-shadow:none!important}
+.logo{color:#1A1A1A!important;display:flex!important;align-items:center!important;gap:10px!important}
+.logo span{color:#1A1A1A!important;font-style:normal!important}
+.pulse-mark{width:36px;height:36px;min-width:36px;border-radius:50%;background:#141210!important;color:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:18px!important;font-weight:800!important;letter-spacing:-2px!important}
+.btn-ghost{background:#fff!important;border:1px solid #E5E5E5!important;color:#1A1A1A!important}
+.btn-dark{background:#141210!important;color:#fff!important}
+.tab-btn{color:#6E6E6E!important}.tab-btn.active{color:#141210!important;border-bottom-color:#141210!important}
+.hero{background:#141210!important;color:#fff!important;border-radius:20px!important;padding:32px 28px!important;margin:24px 0 8px!important;box-shadow:none!important}
+.hero h1{color:#fff!important;font-size:48px!important;line-height:1.05!important}
+.hero h1 span{color:#BDBDBD!important;font-style:italic!important}
+.hero p{color:#BDBDBD!important}
+.hero input{background:#fff!important;border:none!important}
+.hero-stats,.hint,.media-caption,.video-badge,#resultCount,.filter-row::before{display:none!important}
+.grid{grid-template-columns:repeat(4,1fr)!important;gap:18px!important;align-items:stretch!important}
+.card{background:#fff!important;border:1px solid #E5E5E5!important;border-radius:16px!important;box-shadow:0 1px 4px rgba(0,0,0,.04)!important;overflow:hidden!important}
+.task-card{display:flex!important;flex-direction:column!important;min-height:280px!important;padding:0!important}
+.task-card .card-body{padding:18px 20px 20px!important;display:flex!important;flex-direction:column!important;flex:1!important}
+.task-card img{filter:grayscale(1)!important}
+.pill{background:#F2F2F2!important;color:#1A1A1A!important}
+.task-card p,.meta{color:#6E6E6E!important}.meta{margin-top:auto!important;border-top:1px solid #E5E5E5!important}
+.badge{color:#141210!important;background:transparent!important}
+.btn-record{background:#141210!important}
+.chip{background:#fff!important;border:1px solid #E5E5E5!important;color:#1A1A1A!important}
+.chip.active{background:#141210!important;color:#fff!important;border-color:#141210!important}
+.chip:nth-child(2),.chip:nth-child(3),.chip:nth-child(4),.chip:nth-child(5),.chip:nth-child(6),.chip:nth-child(7){background:#EDEDED!important;color:#1A1A1A!important;border-color:#E5E5E5!important}
+.chip.active{background:#141210!important;color:#fff!important;border-color:#141210!important}
+#searchBox{background:#fff!important;border:1px solid #E5E5E5!important}
+.audio-box{background:#F7F7F7!important;border:1px solid #E5E5E5!important}
+.audio-icon{background:#141210!important}.audio-btn{background:#141210!important}
+#waveCanvas{background:#fff!important;border:1px solid #E5E5E5!important}
+#playbackBox{background:#fff!important;border:1px solid #E5E5E5!important}
+.profile-icon{width:40px;height:40px;min-width:40px;border-radius:50%;background:#141210!important;color:#fff!important;border:none!important;cursor:pointer;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;letter-spacing:.5px}
+.profile-icon.large{width:56px;height:56px;min-width:56px;font-size:16px}
+.stat-box{background:#F7F7F7!important;border:1px solid #E5E5E5!important;border-radius:12px!important;padding:14px 16px!important;min-width:130px!important;flex:1!important}
+.stat-box b{font-family:Fraunces,serif!important;font-size:28px!important;display:block!important;line-height:1!important}
+.stat-box span{color:#6E6E6E!important;font-size:13px!important;display:block!important;margin-top:4px!important}
+#progressChart{width:100%!important;height:260px!important;background:#fff!important;border:1px solid #E5E5E5!important;border-radius:12px!important;display:block!important}
+.btn-danger{background:#fff!important;border:1px solid #E5E5E5!important;color:#8A2A2A!important;padding:9px 16px!important;border-radius:999px!important;cursor:pointer!important;font-weight:600!important;font-size:14px!important;width:100%!important}
+.storage-note{background:#F7F7F7!important;border:1px solid #E5E5E5!important;border-radius:10px!important;padding:10px 12px!important;font-size:13px!important;line-height:1.5!important;color:#6E6E6E!important;margin-top:12px!important}
+.storage-note b{color:#1A1A1A!important}
+.saved-dot{display:inline-block!important;width:8px!important;height:8px!important;border-radius:50%!important;background:#141210!important;margin-right:6px!important;vertical-align:middle!important}
+.streak-pill{display:inline-flex!important;align-items:center!important;gap:8px!important;background:#fff!important;color:#141210!important;padding:8px 14px!important;border-radius:999px!important;font-weight:700!important;font-size:13px!important;margin-bottom:16px!important}
+.speak-today{background:#fff!important;color:#141210!important;border:none!important;padding:14px 24px!important;border-radius:999px!important;font-weight:800!important;font-size:15px!important;cursor:pointer!important}
+.speak-today:hover{transform:scale(1.02)}
+.record-hint{background:#F7F7F7!important;border:1px solid #E5E5E5!important;border-radius:10px!important;padding:10px 12px!important;font-size:13px!important;line-height:1.5!important;color:#6E6E6E!important;margin-top:10px!important}
+.record-hint b{color:#1A1A1A!important}
+.type-label{font-weight:700!important;font-size:14px!important;display:block!important;margin:16px 0 6px!important}
+.modal-close{position:absolute!important;top:12px!important;right:12px!important;background:#F2F2F2!important;border:none!important;width:32px!important;height:32px!important;border-radius:50%!important;cursor:pointer!important;font-size:16px!important;font-weight:700!important;color:#141210!important;z-index:5!important}
+.modal-box{position:relative!important}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)!important}}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)!important}.app{padding:0 12px 32px!important}.topbar{padding:0 12px!important;margin:0 -12px!important}.stat-box{min-width:45%!important}.hero h1{font-size:34px!important}}
+@media(max-width:520px){.grid{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="profile-icon" id="topAvatar" onclick="openProfile()" title="Profile">DS</button>
+      <div class="logo"><div class="pulse-mark">~</div>Fluent<span>Pulse</span></div>
+    </div>
+    <div class="top-right" id="topRight">
+      <button class="btn-ghost" onclick="showLogin()">Login</button>
+      <button class="btn-dark" onclick="loginAsDemo()">Start Free</button>
+    </div>
+    <div class="user-chip hidden" id="userChip">
+      <span id="userNameLabel">Demo Student</span>
+      <button class="btn-ghost small" onclick="logout()">Logout</button>
+    </div>
+  </header>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">Home</button>
+    <button class="tab-btn" data-tab="recommended" onclick="switchTab('recommended')">Recommended</button>
+    <button class="tab-btn" data-tab="progress" onclick="switchTab('progress')">Your Pulse Line</button>
+    <button class="tab-btn" data-tab="history" onclick="switchTab('history')">History</button>
+  </nav>
+  <main>
+    <section id="tab-home" class="tab-page">
+      <div class="hero">
+        <div class="streak-pill"><span id="streakText">Start your streak today</span><span style="color:#6E6E6E;font-weight:600">• Speak 1 min today</span></div>
+        <h1>Your voice is<br>your <span>progress.</span></h1>
+        <p>Don't read. Don't watch. Speak for 1 minute, get feedback, watch your line go up. That's it.</p>
+        <button class="speak-today" id="speakBtn" onclick="speakToday()">Speak 1 Min Today →</button>
+        <div style="margin-top:20px"><input id="searchBox" placeholder="Search a topic to speak about..." oninput="handleSearch(this.value)"></div>
+      </div>
+      <div class="filter-row">
+        <button class="chip active" onclick="setLevel('All', this)">All Levels</button>
+        <button class="chip" onclick="setLevel('A1', this)">A1</button>
+        <button class="chip" onclick="setLevel('A2', this)">A2</button>
+        <button class="chip" onclick="setLevel('B1', this)">B1</button>
+        <button class="chip" onclick="setLevel('B2', this)">B2</button>
+        <button class="chip" onclick="setLevel('C1', this)">C1</button>
+      </div>
+      <div class="grid" id="taskGrid"></div>
+    </section>
+    <section id="tab-recommended" class="tab-page hidden">
+      <div class="card" style="padding:24px"><h3>Your Next Pulse</h3><p style="color:#6E6E6E;margin:0;font-size:14px">Chosen from your last feedback. This is your weak spot. Fix this one.</p></div>
+      <div class="grid" id="recoGrid" style="margin-top:20px"></div>
+    </section>
+    <section id="tab-progress" class="tab-page hidden">
+      <div class="card" style="padding:24px"><h3 id="pulseTitle">Your Pulse Line</h3>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin:16px 0">
+        <div class="stat-box"><b id="statBand">-</b><span>Current Band</span></div>
+        <div class="stat-box"><b id="statFirst">-</b><span>First Band</span></div>
+        <div class="stat-box"><b id="statImprove">+0.0</b><span>Improvement</span></div>
+        <div class="stat-box"><b id="statReco">0 practised</b><span>Recommended Practised</span></div>
+      </div>
+      <canvas id="progressChart" width="800" height="260"></canvas>
+      <p id="progressText" style="font-size:14px;margin:12px 0 0">No practice yet. Speak 1 minute today to start your line.</p>
+      <div id="progressFeedbackList" style="margin-top:16px"></div>
+      <div class="storage-note"><span class="saved-dot"></span><b>Saved on this phone.</b> Close the tab, come next week - your line will still be here.</div>
+      </div>
+    </section>
+    <section id="tab-history" class="tab-page hidden">
+      <div class="card" style="padding:24px"><h3>Your Voice History</h3><div id="historyList"><p style="font-size:14px">No voice yet. Speak once.</p></div></div>
+    </section>
+    <section id="taskDetail" class="tab-page hidden">
+      <button class="btn-ghost" onclick="backToTasks()">Back</button>
+      <div class="card" id="taskCard" style="margin-top:16px;padding:24px"></div>
+      <div class="card" style="margin-top:16px;padding:24px">
+        <h3>Record Your Voice — 1 Minute</h3>
+        <button class="btn-record" id="recordBtn" onclick="toggleRecord()">Start Recording</button>
+        <p id="recordStatus" style="font-size:13px;font-weight:600;margin:8px 0 0"></p>
+        <div class="record-hint">🎤 <b>Speak loudly in Chrome.</b> Your voice is transcribed in real-time using your browser's Speech Recognition. Your words will appear in the box below automatically as you speak.</div>
+        <canvas id="waveCanvas" width="600" height="80"></canvas>
+        <div id="playbackBox" style="display:none">
+          <p style="font-weight:700;margin:0 0 8px;font-size:14px">Your Voice</p>
+          <audio id="playbackAudio" controls></audio>
+          <p id="playbackInfo" style="margin:6px 0 0"></p>
+          <p id="transcriptBox" style="margin:6px 0 0"></p>
+        </div>
+        <label class="type-label">Your transcript — edit if needed</label>
+        <textarea id="answerText" placeholder="Your spoken words will appear here automatically... Example: In my opinion, my morning routine is..." style="margin-top:6px"></textarea>
+        <button class="btn-dark" onclick="submitAnswer()" style="margin-top:12px">Get Feedback → See Your Line Go Up</button>
+      </div>
+      <div class="card hidden" id="feedbackCard" style="margin-top:16px;padding:24px"></div>
+    </section>
+    <div id="loginModal" class="modal hidden" onclick="if(event.target===this) closeLogin()">
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeLogin()">✕</button>
+        <h3>Start Your Pulse</h3>
+        <label>Name</label><input id="loginName" placeholder="Your name">
+        <label>Level</label><select id="loginLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option></select>
+        <button class="btn-dark" onclick="doLogin()" style="margin-top:12px">Start Speaking</button>
+        <button class="btn-ghost" onclick="closeLogin()" style="margin-top:8px">Cancel</button>
+      </div>
+    </div>
+    <div id="profileModal" class="modal hidden" onclick="if(event.target===this) closeProfile()">
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeProfile()">✕</button>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+          <div class="profile-icon large" id="profileAvatar">DS</div>
+          <div><h3 style="margin:0">Profile</h3><p style="margin:0;color:#6E6E6E;font-size:13px" id="profileSub">Demo Student — B1</p></div>
+        </div>
+        <label>Your Name</label><input id="profileName" value="Demo Student">
+        <label>Your Level</label>
+        <select id="profileLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option></select>
+        <label>Your Goal</label><input id="profileGoal" value="IELTS 6.5">
+        <button class="btn-dark" onclick="saveProfile()" style="margin-top:12px">Save Profile</button>
+        <button class="btn-dark" onclick="exportPilotCSV()" style="margin-top:8px;background:#fff!important;color:#141210!important;border:1px solid #E5E5E5!important">Export My Progress (CSV)</button>
+        <button class="btn-ghost" onclick="closeProfile()" style="margin-top:8px;width:100%">Close</button>
+        <p id="profileSaved" style="font-weight:600;font-size:14px"></p>
+        <div class="storage-note"><span class="saved-dot"></span><b>Saved on this phone.</b> Same browser, no Incognito.</div>
+        <button class="btn-danger" onclick="clearMyData()" style="margin-top:8px">Clear My Data</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+function handleSearch(val){
+  const v = val.toLowerCase();
+  if(typeof currentCategory !== 'undefined' && currentCategory){
+    renderTasks();
+    return;
+  }
+  document.querySelectorAll('#taskGrid .task-card').forEach(card => {
+    card.style.display = card.textContent.toLowerCase().includes(v) ? '' : 'none';
+  });
+}
+</script>
+<script src="app.js"></script>
+</body>
+</html>
